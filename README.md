@@ -21,7 +21,7 @@ The prototype uses fictional records. The requests, dates and alternatives are s
 | Four interactive examples | [Explore the museum and booking mockups](mockups/README.md) |
 | Source and build instructions | [Today source](today-prototype/) · [Rebuild and verify](claude/README.md#rebuild-the-interface) · [Original design checks](today-prototype/design-qa.md) |
 
-Use the [individual skill ZIPs](bundles/README.md) for Claude skill installation. The complete package also contains the source, offline app, guides, examples, test inputs and a separate answer key for the reviewer.
+Use the [individual skill ZIPs](claude/README.md#test-claude-independently) for Claude skill installation. The [workflow guide](bundles/README.md) gives examples for TPM Core and Morning Brief. The complete package also contains the source, offline app, guides, examples, test inputs and a separate answer key for the reviewer.
 
 ## A decision waiting in plain sight
 

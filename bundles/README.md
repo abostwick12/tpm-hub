@@ -1,14 +1,4 @@
-# Platform One skills
-
-Extract the complete package before choosing a skill. Upload one skill ZIP at a time where your workspace allows custom skills. Each ZIP contains one skill folder. Use the [test instructions](../claude/README.md) to try each skill independently.
-
-| Skill | Use it for | Files |
-| --- | --- | --- |
-| TPM Core | Kickoff, investigation, risk review, meeting preparation and recap | [ZIP](tpm-core.zip) · [Instructions](tpm-core/SKILL.md) |
-| TPM Morning Brief | Priorities, time-sensitive decisions and corrections across programs | [ZIP](tpm-morning-brief.zip) · [Instructions](tpm-morning-brief/SKILL.md) |
-| TPM Delivery | Technical changes, defects and handoffs. Every review checks consequential assumptions. Ask “Challenge My Thinking” for a deeper comparison. | [ZIP](tpm-delivery.zip) · [Instructions](tpm-delivery/SKILL.md) |
-
-## TPM Core
+# TPM Core
 
 One installable skill covers four phases of a technical program. Pick a phase to find a starting question. The same five procedures remain available throughout the project, so meeting briefs, decisions and risk reviews follow consistent rules.
 
@@ -49,7 +39,7 @@ Score each answer against the records.
 
 ## Try it with fictional records
 
-If your organization permits custom skills, follow [Anthropic’s upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) with the TPM Core ZIP. The archive includes only the skill and its five references. The sample records stay outside the package. No account setup, connectors, schedules or data stores are provisioned by this bundle.
+If your organization permits custom skills, follow [Anthropic’s upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) with the ZIP above. The archive includes only the skill and its five references. The sample records stay outside the package. No account setup, connectors, schedules or data stores are provisioned by this bundle.
 
 In a fresh conversation, supply the [museum review packet](../examples/first-review.md) and ask the following question.
 
