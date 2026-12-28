@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {CaretLeft, CaretRight, Pause, Play, CheckCircle, Copy, ArrowRight, ArrowCounterClockwise} from '@phosphor-icons/react'
 import slack from './slack-icon.svg'
 import {threads, sections} from './brief'
@@ -63,13 +63,20 @@ export function Queue({pending,open}) {
 
 export function CopyButton({text,label='Copy draft'}) {
   const [message,setMessage]=useState('')
-  useEffect(()=>{setMessage('')},[text])
+  const copyVersion=useRef(0)
+  useLayoutEffect(()=>{
+    copyVersion.current++
+    setMessage('')
+  },[text])
   useEffect(()=>{
     if(message){const id=setTimeout(()=>setMessage(''),3200);return ()=>clearTimeout(id)}
   },[message])
   async function copy(){
-    try {await navigator.clipboard.writeText(text); setMessage('Copied')}
-    catch {setMessage('Select the text to copy it manually.')}
+    const version=++copyVersion.current
+    let feedback='Copied'
+    try {await navigator.clipboard.writeText(text)}
+    catch {feedback='Select the text to copy it manually.'}
+    if(version===copyVersion.current)setMessage(feedback)
   }
   return <div className="copy"><button className="primary" disabled={!text.trim()} onClick={copy}><Copy/>{label}</button>
     <small role="status">{message}</small></div>
