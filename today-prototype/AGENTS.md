@@ -10,3 +10,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 Use the selected Option 3 ivory editorial layout. The Slack ticker summarizes requests that need the reader’s response. Keep prototype messages fictional.
 Surface consequential assumptions in Today automatically and offer an on-demand “Challenge My Thinking” review. Keep hypothetical alternatives separate from approved plans.
 Call the personal workspace Platform One. Use everyday business language for all feature names and actions.
+Keep the workspace navigation fixed on the left on desktop and available as a left-hand menu on small screens. Make Today immersive and action-oriented, with clear deadlines, tradeoffs and direct access to drafts. Keep all pending replies visible together.

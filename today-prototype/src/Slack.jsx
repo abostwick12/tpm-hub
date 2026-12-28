@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react'
-import {CaretLeft, CaretRight, Pause, Play, CheckCircle, Copy, ArrowRight, ArrowCounterClockwise} from '@phosphor-icons/react'
+import {CaretLeft, CaretRight, Pause, Play, CheckCircle, Copy, ArrowRight, ArrowBendUpLeft, ArrowCounterClockwise} from '@phosphor-icons/react'
 import slack from './slack-icon.svg'
 import {threads, sections} from './brief'
 
@@ -20,34 +20,39 @@ export function Ticker({open, busy, pending, current, choose, paused, setPaused}
   return <section aria-label="Slack requests" className="ticker"
     onPointerEnter={e=>setHover(e.pointerType==='mouse')} onPointerLeave={()=>setHover(false)}
     onFocus={e=>setFocus(e.target.matches(':focus-visible'))} onBlur={e=>{if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false)}}>
-    <button className="queue" onClick={()=>open('replies')} aria-label={'View Slack replies, '+count+' pending'}>
-      <img src={slack} alt=""/><span>Slack<small>Demo</small></span>
-      <strong>{count === 0 ? '0 pending' : count + (count === 1 ? ' needs a reply' : ' need a reply')}</strong>
-    </button>
-    {current ? <>
-      <button className="summary" key={current.id} onClick={()=>open('thread',current.id)}>
-        <span className="byline"><b>{current.name}</b> <span>{current.channel}</span> <span>{current.time}</span></span>
-        <span className="question">{current.summary}<CaretRight/></span>
+    <div className="queueTop">
+      <button className="queue" onClick={()=>open('replies')} aria-label={'View Slack replies, '+count+' pending'}>
+        <img src={slack} alt=""/>Slack replies <strong>{count}</strong>
       </button>
-      <div className="tickerControls">
-        <button className="openThread" onClick={()=>open('thread',current.id)}>View thread <ArrowRight/></button>
-        {count > 1 && <>
-          <button className="icon" aria-label="Previous request" onClick={()=>advance(-1)}><CaretLeft/></button>
-          <span className="position">{index+1} / {count}</span>
-          <button className="icon" aria-label="Next request" onClick={()=>advance(1)}><CaretRight/></button>
-          <button className="icon" aria-label={paused?'Play ticker':'Pause ticker'} title={paused?'Play ticker':'Pause ticker'}
-            onClick={()=>{setPaused(!paused); if(paused){setFocus(false);setHover(false)}}}>
-            {paused?<Play weight="fill"/>:<Pause weight="fill"/>}
-          </button>
-        </>}
-      </div>
-    </> : <button className="allClear" onClick={()=>open('replies')}><CheckCircle/> All caught up. Review handled requests <ArrowRight/></button>}
+      {count > 1 && <div className="tickerControls">
+        <button className="icon" aria-label="Previous request" onClick={()=>advance(-1)}><CaretLeft/></button>
+        <button className="icon" aria-label={paused?'Play ticker':'Pause ticker'} title={paused?'Play ticker':'Pause ticker'}
+          onClick={()=>{setPaused(!paused); if(paused){setFocus(false);setHover(false)}}}>
+          {paused?<Play weight="fill"/>:<Pause weight="fill"/>}
+        </button>
+        <button className="icon" aria-label="Next request" onClick={()=>advance(1)}><CaretRight/></button>
+      </div>}
+    </div>
+    <div className="requestList">
+      {pending.map(t=><button key={t.id} className={'request '+t.id} aria-current={t.id===current?.id?'true':undefined}
+        onClick={()=>{choose(t.id);open('thread',t.id)}}>
+        <span className="initials" aria-hidden="true">{t.name.split(' ').map(s=>s[0]).join('')}</span>
+        <span className="requestBody">
+          <span className="byline"><b>{t.name}</b><time>{t.time}</time></span>
+          <span className="channel">{t.channel}</span>
+          <span className="summary">{t.summary}</span>
+          <span className="replyAction"><ArrowBendUpLeft weight="bold"/>Review draft</span>
+        </span>
+      </button>)}
+      {!count && <button className="allClear" onClick={()=>open('replies')}><CheckCircle/> All caught up. Review handled requests <ArrowRight/></button>}
+    </div>
+    <button className="viewAll" onClick={()=>open('replies')}>View all requests <ArrowRight/></button>
   </section>
 }
 
 export function Queue({pending,open}) {
   return <>
-    <p>Only questions directed to you that still need a response appear in the ticker.</p>
+    <p>These sample requests are addressed to you. Handling a request removes it from Today.</p>
     {['Needs a reply','Handled'].map((name,i) => {
       const group = threads.filter(t=>pending.includes(t) === !i)
       return <React.Fragment key={name}>
@@ -89,7 +94,7 @@ export function Thread({thread:t,open,handled,onToggle,draft,setDraft}) {
     <button className="link" onClick={()=>open(t.link)}>{sections[t.link]} <ArrowRight/></button>
     <label className="draftLabel" htmlFor="draft">Your reply</label>
     <textarea id="draft" value={draft} onChange={e=>setDraft(e.target.value)} rows={5}/>
-    <p className="fine">Draft only. Nothing is sent to Slack. Mark handled to remove this request from the ticker.</p>
+    <p className="fine">Draft only. Nothing is sent to Slack. Mark handled to remove this request from Today.</p>
     <div className="actions">
       <CopyButton text={draft}/>
       <button className="secondary" onClick={onToggle}>{handled?<ArrowCounterClockwise/>:<CheckCircle/>}{handled?'Reopen request':'Mark handled'}</button>

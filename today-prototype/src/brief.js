@@ -36,16 +36,15 @@ export const threads = [
 ].filter(t => t.to === 'Andrew' && !t.fyi && !t.replied)
 
 export const details = {
-  endpoint:{title:'Status endpoint', label:'Waiting on Reservations', sources:['M1','S1','T1'],
+  endpoint:{title:'Confirm endpoint delivery', label:'Waiting on Reservations', sources:['M1','S1','T1'],
     ask:'Can you confirm the May 17 delivery estimate and flag any risk of slipping to May 18?'},
-  guest:{title:'Guest booking', label:'Waiting on Reservations', sources:['D1','E1'],
+  guest:{title:'Check booking A-417', label:'Waiting on Reservations', sources:['D1','E1'],
     ask:'Can you check the original booking attempt A-417 and confirm whether a reservation was created?'},
 }
 
 export const sections = {
-  challenge:'Challenge My Thinking',
-  proposal:'Review the proposal', sources:'Program sources', replies:'Slack replies', thread:'Slack thread',
-  search:'Search or ask', programs:'Programs', history:'History', profile:'Your workspace',
+  menu:'Platform One', challenge:'Challenge My Thinking',
+  proposal:'Draft a request', sources:'Program sources', replies:'Slack replies', thread:'Slack thread',
+  search:'Search workspace', programs:'Programs', program:'Instant Book reliability', history:'History', profile:'Your workspace',
   guest:details.guest.title, endpoint:details.endpoint.title
 }
-
