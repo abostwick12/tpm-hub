@@ -1,0 +1,4 @@
+interface:
+  display_name: "TPM Delivery Team"
+  short_description: "Connect architecture, PRs and bugs to delivery decisions"
+  default_prompt: "Use $tpm-delivery to run a team review of this project, explain what changed, and show which cross-team decisions matter next."
