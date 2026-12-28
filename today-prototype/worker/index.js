@@ -8,6 +8,10 @@ export default {
     }
 
     const indexUrl = new URL(request.url);
+    if (indexUrl.pathname === "/api" || indexUrl.pathname.startsWith("/api/")) {
+      return response;
+    }
+
     indexUrl.pathname = "/index.html";
     indexUrl.search = "";
     return env.ASSETS.fetch(new Request(indexUrl, request));
