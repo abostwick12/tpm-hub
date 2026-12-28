@@ -16,8 +16,7 @@ function Evidence({ids}) {
     <details key={id}><summary><small>{id}</small>{title}</summary><p>{body}</p></details>)
 }
 
-function Proposal({open}) {
-  const [text,setText]=useState(ask)
+function Proposal({open,text,setText}) {
   return <>
     <p className="status"><Clock/> Search lead approval needed by noon</p>
     <p>Booking wants the engineer on May 17–18. Search loses two test days if the lead agrees.</p>
@@ -82,6 +81,7 @@ export function App(){
   const [stack,setStack]=useState([])
   const [handled,setHandled]=useState([])
   const [drafts,setDrafts]=useState({})
+  const [question,setQuestion]=useState(ask)
   const [selected,choose]=useState(threads[0].id)
   const [paused,setPaused]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [notice,setNotice]=useState('')
@@ -154,7 +154,7 @@ export function App(){
         draft={drafts[id]??thread.draft} setDraft={value=>setDrafts({...drafts,[id]:value})}/>}
       {page==='search' && <Search open={open}/>}
       {page==='sources' && <><p>Seven records available at 10:20 AM on May 14. Select a source to see what it supports.</p><Evidence/></>}
-      {page==='proposal' && <Proposal open={open}/>}
+      {page==='proposal' && <Proposal open={open} text={question} setText={setQuestion}/>}
       {page==='challenge' && <>
         <h3>Could Search keep May 17?</h3>
         <p>Booking already has the engineer from May 19. Borrowing just May 18 could save Search a test day. The proposal covers both days, and we have no approval for either option.</p>
@@ -186,7 +186,7 @@ export function App(){
         <h3>Handled Slack requests</h3>{!handled.length && <p>No requests handled in this session.</p>}
         {handled.map(x=><button className="row" key={x} onClick={()=>open('thread',x)}>{threads.find(t=>t.id===x).summary}<CaretRight/></button>)}</>}
       {page==='profile' && <><h3>Andrew · Local demo</h3><p>Fictional program and Slack messages, frozen at 10:20 AM. Nothing is sent. Drafts and handled requests last until you refresh.</p>
-        <button className="secondary" onClick={()=>{setHandled([]);setDrafts({});choose(threads[0].id);setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);close();setNotice('Demo reset')}}>Reset demo</button></>}
+        <button className="secondary" onClick={()=>{setHandled([]);setDrafts({});setQuestion(ask);choose(threads[0].id);setPaused(matchMedia('(prefers-reduced-motion: reduce)').matches);close();setNotice('Demo reset')}}>Reset demo</button></>}
     </Sheet>}
   </main>
 }
