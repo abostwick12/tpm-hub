@@ -1,6 +1,6 @@
 ---
 name: tpm-delivery
-description: Run a read-only TPM agent team to map a project's technical architecture, monitor code changes, pull requests and bug boards, and explain progress, risks and dependencies across teams. Use for project onboarding, recurring engineering updates, milestone reviews or questions about what a change means for product, engineering, QA, operations and support.
+description: Run a read-only TPM agent team to map a project's technical architecture, monitor code changes, pull requests and bug boards, and explain progress, risks and dependencies across teams. Use for project onboarding, recurring engineering updates, milestone reviews, requests to challenge a delivery plan or questions about what a change means for product, engineering, QA, operations and support.
 ---
 
 # TPM Delivery Team
@@ -30,6 +30,12 @@ Request short findings with a stable item ID, claim, dated source link or packet
 - Trace each material dependency from producer to receiving team. Specify the deliverable, receiver's observable acceptance test, promised date, need-by date, and last useful decision time if known. Show downstream effects of a miss, including extra manual work. Distinguish an active blocker from a possible future failure. Call a dependency critical only when evidence shows the milestone relies on it and there is no viable alternative in time.
 - Rank by impact and time left to act. Give a recommendation, tradeoff, and evidence that would change it. Separate the decision maker from the implementer. Never infer a commitment from assignment, a deadline from urgency, or team agreement from silence.
 - Before sending, check the headline, recommendation and handoff against the sources. Preserve the named decision owner's authority even in a PM report. A newly discovered failure changes the assessment. Call it a regression only with a comparable earlier pass. Count a repair attempt only when evidence ties the change to that specific defect.
+
+## Challenge assumptions
+
+In every review, check which assumption could change the recommendation. Compare the original reason for the plan with current evidence, including the strongest contrary record. Check whether the receiving team can actually use the proposed work or capacity when offered. Surface the most consequential challenge alongside the decision, even when nobody asked. If the evidence supports the plan, avoid inventing a disagreement.
+
+When someone asks to “Challenge My Thinking” or pressure-test a plan, compare the strongest case for keeping it with a concrete alternative. Vary one assumption at a time. Use the supplied calendar, handoffs and acceptance checks to show what changes, who pays the cost and when the alternative stops helping. Cite records, label hypothetical exceptions and identify who could authorize them. End with the question or observation that would change your advice. Keep approved decisions in force until the owner changes them.
 
 ## Deliver one brief
 

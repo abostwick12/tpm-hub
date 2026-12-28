@@ -1,4 +1,4 @@
-# Contributing to TPM Hub
+# Contributing to Platform One
 
 This is a public design repository. Keep contributions useful to a reader who has no access to your workplace.
 

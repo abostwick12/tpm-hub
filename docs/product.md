@@ -1,4 +1,4 @@
-# A workday with TPM Hub
+# A workday with Platform One
 
 The first user is a technical program manager responsible for a launch across several teams. Their hardest work often happens between tools. A milestone has a date, a conversation has a caveat, and a design review explains why the caveat matters. Someone has to connect all three before the next decision.
 

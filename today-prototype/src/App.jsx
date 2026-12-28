@@ -116,7 +116,7 @@ export function App(){
   },[page])
   return <main>
     <header>
-      <button className="brand" onClick={()=>window.scrollTo({top:0})}><img src={mark} alt=""/>TPM Hub</button>
+      <button className="brand" onClick={()=>window.scrollTo({top:0})}><img src={mark} alt=""/>Platform One</button>
       <nav aria-label="Main">
         <button aria-current="page" onClick={()=>window.scrollTo({top:0})}><img src={today} alt=""/>Today</button>
         <button onClick={()=>open('programs')}><img src={programs} alt=""/>Programs</button>

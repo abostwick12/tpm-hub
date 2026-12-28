@@ -1,0 +1,1 @@
+Challenge My Thinking. Given the same records, could we ask for less staff time? What if Reservations delivers at close of business on May 18 instead? Compare the options, who pays the cost and which question I should ask next. Keep the delay hypothetical. Cite the records and take no action.

@@ -72,6 +72,8 @@ Start with an approved list of channels per program, known aliases, the mileston
 
 ## Design decisions and open questions
 
+The [Enterprise Memory skill design](enterprise-memory.md) describes how a teammate can find evidence from a fresh chat, personalize a private answer and prepare a team brief. TPM Core is the first proposed consumer.
+
 | Proposed choice | Why | Revisit when |
 | --- | --- | --- |
 | Existing chat and a private TPM queue | Teammates can receive a useful brief without learning a new tool. | Repeated work requires a shared editing surface. |
