@@ -6,6 +6,16 @@ TPM Hub is a proposed personal workspace for technical program managers. It brin
 
 > **Design stage** · This repository contains original planning documents, diagrams and a fictional exercise. No application, live integrations or background tasks are running.
 
+## Downloads
+
+TPM Core is one Claude skill with five workflows for kickoff, technical investigation, risk review, meeting preparation and recap.
+
+| Download | What you get |
+| --- | --- |
+| [Install TPM Core (ZIP)](https://raw.githubusercontent.com/abostwick12/tpm-hub/refs/heads/design/tpm-core-and-mockups/bundles/tpm-core.zip) | The skill and all five workflows. If your workspace allows custom skills, upload this ZIP to Claude using the [setup guide](bundles/README.md). |
+| [Share the guides (ZIP)](https://raw.githubusercontent.com/abostwick12/tpm-hub/refs/heads/design/tpm-core-and-mockups/output/pdf/tpm-core-guides/tpm-core-one-pagers.zip) | Six PDFs. Start with the [overview](output/pdf/tpm-core-guides/tpm-core-overview.pdf), then share the one-page guide that fits your teammate’s question. |
+| [Explore TPM Hub (ZIP)](https://codeload.github.com/abostwick12/tpm-hub/zip/refs/heads/design/tpm-core-and-mockups) | The full design branch, including the architecture docs, four offline mockups and both ZIPs above. |
+
 ## A decision waiting in plain sight
 
 A museum is introducing timed-entry tickets. Platform promises online scanning on Friday. Visitor Services needs to rehearse without a network on Wednesday. Both teams could report that their plans are on track.
