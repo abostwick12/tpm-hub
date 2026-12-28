@@ -8,6 +8,18 @@ Use supplied records or approved reads scoped to the program. When reviewing Sla
 
 Surface changes in commitments, conflicting definitions of readiness, expiring alternatives, missing owners, and new evidence that undermines an earlier assumption. Suppress unchanged summaries unless a deadline now warrants attention. Report checked, partial, unavailable and skipped sources when relevant. Never claim all channels were reviewed from a limited search or move a failed source's last-successful checkpoint.
 
+## Reconsider an approved decision
+
+Use this check when new evidence changes a premise behind an approved decision or when someone asks to challenge a previous choice. Locate the dated approval, scope, rationale and deciding authority. Compare the assumptions at approval with current evidence. If the approval is missing, leave approval unconfirmed. If only the rationale is missing, preserve the decision and ask what it depended on.
+
+Show what changed, who still pays the cost and what time or work could be recovered if the owner revisits the choice. Cite dated evidence and label conditional estimates. Say when no material change is supported. For an on-demand challenge, test the strongest case for keeping the decision against the best alternative. Recommend keeping it, reopening it or checking a missing fact. Name the owner, cutoff and evidence that would change the advice. The original decision stands until its authority confirms a replacement.
+
+## Coordinate an active incident
+
+Build a timestamped, read-only incident brief from supplied records or approved reads. State the cutoff and time zone, observed impact and affected users or services, incident owner and unknowns. Keep a short timeline with event times and sources. Separate suspected causes from confirmed findings. On subsequent runs, highlight changes, unresolved decisions and conflicting reports.
+
+Distinguish mitigation from recovery. For each, show the action, status, owner and next check. Flag any pending pause, escalation or rollback decision against the team's criteria and name who can decide. Require a dated observation meeting recovery criteria in the affected environment before reporting recovery. Carry forward any residual impact. Close with the next update time and owner, marking either as open when unknown. Draft updates in chat and leave remediation, messages and incident status changes to authorized people.
+
 ## Calculate a defensible forecast
 
 1. Keep the official target separate from the latest credible estimate. For each handoff, compare the producer's delivery with the consumer's acceptance condition and need-by time.

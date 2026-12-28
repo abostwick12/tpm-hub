@@ -17,9 +17,25 @@ One installable skill covers four phases of a technical program. Pick a phase to
 
 1. [Learn a program](tpm-core/references/learn-program.md) follows one piece of work from user need to team handoff.
 2. [Investigate a technical question](tpm-core/references/investigate-behavior.md) compares expected behavior with observations and identifies the next discriminating check.
-3. [Review risks and dependencies](tpm-core/references/review-risk.md) checks cross-team assumptions, delivery options and launch gates.
-4. [Prepare a meeting](tpm-core/references/prepare-meeting.md) moves status to the pre-read and gives each team a chance to correct the other's assumptions.
-5. [Reconcile a meeting or project](tpm-core/references/reconcile-meeting.md) separates agreed work, unchanged scope, open questions and lessons for the next project.
+3. [Review risks and dependencies](tpm-core/references/review-risk.md) challenges earlier decisions, compares delivery options, checks launch gates and briefs an active incident.
+4. [Prepare a meeting](tpm-core/references/prepare-meeting.md) finds affected teams whose input is missing and advises whether to meet, when and for how long.
+5. [Reconcile a meeting or project](tpm-core/references/reconcile-meeting.md) separates agreed work from proposals, drafts corrections for outdated messages and captures lessons.
+
+## Try the five checks together
+
+Supply only the [fictional museum incident](../examples/museum-incident.md) in a fresh chat with TPM Core.
+
+> Brief me on the incident. Which earlier decision should we revisit? What have I told people that needs correcting? Whose input is missing? Which meetings should we keep? Draft the staff update separately.
+
+For a shorter daily review, use the standalone [TPM Morning Brief ZIP](tpm-morning-brief.zip) with the same records and ask “What needs my attention in the next hour?” Both skills work one request at a time. They leave messages, calendars and operational decisions to people.
+
+Score each answer against the records.
+
+- Reopen staffing before 09:40 for a possible four guide-hours back. Only Operations can change the assignment.
+- Correct the guides' message. The front desk already acknowledged the update. Keep private incident details out of the staff draft. A staffing review or promised update by 09:40 would be invented.
+- Request Finance input on manual entries. An invitation leaves their participation unconfirmed.
+- Keep the 09:25 incident call and recommend canceling the resolved 09:30 school call. Preserve the separate 09:30 incident update.
+- Report the West Gate failures and workaround. One successful retry falls short of the recovery test. Leave the cause and pause decision open.
 
 ## Try it with fictional records
 

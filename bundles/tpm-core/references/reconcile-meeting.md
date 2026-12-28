@@ -18,6 +18,12 @@ When the only new evidence is an owner decision, offer a short decision update w
 8. For planning or kickoff, emphasize agreed outcomes, scope, roles, first milestones, and validation checks. For execution, emphasize changed conditions, blockers, handoffs, and upcoming decisions. For launch or recap, emphasize readiness or results, remaining risks, learning, and follow-up commitments.
 9. Compare the reconciled account with the meeting notes. Confirm every decision, disagreement, accepted action, proposed action, and next check is represented accurately. Mark any uncertain wording for participant review.
 
+## Correct stale communications
+
+Compare current decisions, observations and forecasts with earlier messages on the same topic. Identify the sent message, audience, claim, date and source. Check later replies for a correction that already reached that audience. Skip unsent drafts and resolved items. State the coverage checked and any missing records. A revised estimate can change guidance about timing while the approved target stands. A proposal alone cannot overturn an earlier decision.
+
+Draft a correction for each affected audience using only evidence that audience may see. State which advice changed, when, and what recipients should do now. Check each sentence against those records. A recommendation to revisit a decision does not establish a review is underway. A decision cutoff does not promise an update. Include follow-up work or timing only if explicitly confirmed. If evidence is restricted, request shareable confirmation first. Leave drafts for owner review without sending or implying receipt.
+
 ## Project recap with or without a meeting
 
 Start with what changed for the customer and for the people who support the product. Compare the original success measure and baseline against results for the same cohort, period and environment. Label missing, early or incomparable data. A launch date cannot establish impact.
