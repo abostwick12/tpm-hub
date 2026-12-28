@@ -1,5 +1,7 @@
 # Reproduce Platform One
 
+For the fixed-sidebar mock-up, use the [Opus 5.6 instructions and skill](../mockups/platform-one/README.md). The [design checklist](../mockups/platform-one/DESIGN.md) covers the desktop, narrow window and phone layouts.
+
 Start with one of two goals. Open the actual interface if you want to see the design. Use a fresh Claude conversation if you want to measure its judgment. The interface contains example answers, so keep it out of the judgment tests.
 
 ## See the interface

@@ -1,3 +1,4 @@
 output/pdf/**/*.pdf binary
 Platform-One.html -text -diff
 bundles/tpm-delivery/SKILL.md whitespace=cr-at-eol
+today-prototype/index.html text eol=lf

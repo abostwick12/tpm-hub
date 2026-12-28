@@ -1,5 +1,7 @@
 # Platform One mockups
 
+[Platform One · Today](platform-one/README.md) pairs the fixed-sidebar mock-up with its editable artboard and Claude Opus 5.6 skill.
+
 Download an HTML file and open it in a browser. The controls work offline. Each example uses invented records, teams and dates. Browser storage may remember your last selection on this device.
 
 | Explore | Try this |
