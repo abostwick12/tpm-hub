@@ -1,6 +1,6 @@
 ---
 name: tpm-core
-description: Help a technical program manager or cross-functional partner learn a program, plan a kickoff, investigate expected versus observed behavior, review Slack updates and delivery risks, prepare a decision meeting, reconcile meeting notes, assess launch readiness, or draft a post-launch recap. Use for program coordination and evidence-based decisions across teams.
+description: Help a technical program manager or partner learn a program, plan a kickoff, investigate expected versus observed behavior, review Slack updates and delivery risks, prepare or reconcile meetings, assess launch readiness and recap outcomes. Use to revisit decisions, draft corrections, find missing stakeholders, decide which meetings to skip or coordinate an active incident.
 ---
 
 # TPM Core
@@ -15,9 +15,11 @@ Infer the phase from the request. A person can ask in ordinary language without 
 | --- | --- |
 | Understand the program or start a kickoff | [Learn a program](references/learn-program.md) |
 | Explain intended behavior, a regression or the impact of a proposed change | [Investigate a technical question](references/investigate-behavior.md) |
-| Find the next risk, compare options or assess launch readiness | [Review risk and dependencies](references/review-risk.md) |
-| Prepare a pre-read or facilitate a decision | [Prepare a meeting](references/prepare-meeting.md) |
-| Reconcile notes, commitments, decisions or project results | [Reconcile a meeting or recap](references/reconcile-meeting.md) |
+| Find the next risk, challenge an earlier decision, compare options, assess launch readiness or brief an active incident | [Review risk and dependencies](references/review-risk.md) |
+| Identify affected teams missing from a discussion, decide whether to meet, prepare a pre-read or facilitate a decision | [Prepare a meeting](references/prepare-meeting.md) |
+| Find outdated communications and draft corrections or reconcile notes, commitments, decisions and results | [Reconcile a meeting or recap](references/reconcile-meeting.md) |
+
+When new evidence calls an approved choice into question, check who relied on the earlier answer. Pair the decision review with a check of prior messages and affected teams. If an incident is active, lead with immediate impact and the next operational decision. Keep any review of meeting time secondary.
 
 ## Adapt the result to the phase
 

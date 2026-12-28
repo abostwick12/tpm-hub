@@ -36,6 +36,14 @@ Start with a project key or linked record. Use exact issue IDs, URLs or a confir
 3. Check for a later decision or completed action before recommending intervention. If someone already owns the response and there is time to wait, give the next check only when useful. Keep routine updates out. Never infer agreement from silence, ownership from attendance, or health from a missing update.
 4. Rank by what waiting would cost and when the option expires. Put the TPM's own outstanding decisions alongside team dependencies. Prefer using an existing conversation before the cutoff. If a meeting is too late, say so. Suggest asynchronous review only when the agenda and the TPM's role support it.
 
+Within those records, check for changes that warrant action.
+
+- If an approved choice has lost its benefit, show what changed, who still pays the cost and when its owner could reconsider. The approval stands until superseded.
+- Compare sent guidance with current evidence and later corrections to the same audience. For an outstanding mismatch, cite the original and draft a private correction using only facts those recipients may see. Request shareable confirmation if needed. Omit unconfirmed actions and promises.
+- Trace new work to the team that will absorb it. If their input is missing from the records, ask for it. An invite alone leaves participation unknown.
+- Use the agenda, roles and cutoff to recommend keeping, shortening, moving or replacing a meeting with a written question. Suggest cancellation only when its purpose has been resolved or dropped.
+- For an active incident, prioritize immediate impact, pending decisions, unknowns and the next update owner and time. Label gaps. A workaround alone cannot prove recovery.
+
 ## Return a brief the TPM can act on
 
 Aim for one screen, usually under 200 words. Lead with the first move and its deadline. If no intervention is supported, say so within the checked scope. If nothing was accessible, lead with the gap. Never fill a quota.
