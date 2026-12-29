@@ -55,6 +55,32 @@ class ProgramTech(unittest.TestCase):
         self.assertFalse(page["work"][1]["stale"])
         self.assertEqual(page["work"][1]["status"], "Closed")
 
+    def test_older_process_cannot_overwrite_new_checkpoint(self):
+        self.build()
+        older = self.root / "older.json"
+        older.write_text(json.dumps(dict(self.data, cutoff="2026-05-02T14:00:00Z")), encoding="utf8")
+        self.data["cutoff"] = "2026-05-03T14:00:00Z"
+        self.data["work"][0]["status"] = "Merged"
+        replace = program_tech.os.replace
+        writers = []
+
+        def overlap(temp, path):
+            # Start the older process while the newer one still holds the page lock.
+            writer = subprocess.Popen([sys.executable, str(SCRIPT), "build", str(older),
+                                       "--out", str(self.root)], stderr=subprocess.PIPE, text=True)
+            writers.append(writer)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                writer.wait(timeout=0.5)
+            replace(temp, path)
+
+        with patch.object(program_tech.os, "replace", side_effect=overlap):
+            program_tech.build(self.data, self.root)
+        _, error = writers[0].communicate(timeout=15)
+        self.assertIn("Refresh needs a later cutoff", error)
+        page = program_tech.read_page(self.page)
+        self.assertEqual(page["cutoff"], self.data["cutoff"])
+        self.assertEqual(page["work"][0]["status"], "Merged")
+
     def test_failed_write_removes_partial_report(self):
         self.build()
         before = self.page.read_bytes()

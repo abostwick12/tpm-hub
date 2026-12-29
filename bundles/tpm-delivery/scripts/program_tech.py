@@ -135,21 +135,31 @@ def build(data, root):
     root.mkdir(parents=True, exist_ok=True)
     path = root / (data["program"] + ".html")
     require(not path.is_symlink(), "Use a regular output file")
-    prior = read_page(path) if path.exists() else {}
-    snapshot = reconcile(data, prior)
-    payload = json.dumps(snapshot, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    template = (ASSETS / "program-tech.html").read_text(encoding="utf-8")
-    diagrams = (ASSETS / "diagrams.js").read_text(encoding="utf-8")
-    html = template.replace("/* DIAGRAMS */", diagrams).replace("<!-- EVIDENCE -->", DATA + payload + "</script>")
-    out = NamedTemporaryFile("w", encoding="utf-8", dir=root, delete=False)
-    temp = Path(out.name)
-    try:
-        with out:
-            out.write(html)
-        require(read_page(temp) == snapshot, "Snapshot round-trip failed")
-        os.replace(temp, path)
-    finally:
-        temp.unlink(missing_ok=True)
+    # Lock a stable sibling, since replacing the report changes its file identity.
+    # Closing the handle releases the OS lock, including after a failed refresh.
+    with path.with_suffix(".html.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        prior = read_page(path) if path.exists() else {}
+        snapshot = reconcile(data, prior)
+        payload = json.dumps(snapshot, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
+        template = (ASSETS / "program-tech.html").read_text(encoding="utf-8")
+        diagrams = (ASSETS / "diagrams.js").read_text(encoding="utf-8")
+        html = template.replace("/* DIAGRAMS */", diagrams).replace("<!-- EVIDENCE -->", DATA + payload + "</script>")
+        out = NamedTemporaryFile("w", encoding="utf-8", dir=root, delete=False)
+        temp = Path(out.name)
+        try:
+            with out:
+                out.write(html)
+            require(read_page(temp) == snapshot, "Snapshot round-trip failed")
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
     return path
 
 

@@ -1,6 +1,6 @@
 # Private Program Tech page
 
-Build one self-contained HTML report per program. The report contains its own checkpoint. The team gathers evidence on each invocation. The browser never calls a repository, sends data or refreshes itself. A scheduled invocation follows the same procedure.
+Build one self-contained HTML report per program. The report contains its own checkpoint. Leave the empty sibling `.html.lock` file in place so overlapping refreshes of the same page use the same lock. The team gathers evidence on each invocation. The browser never calls a repository, sends data or refreshes itself. A scheduled invocation follows the same procedure.
 
 ## Start from the last successful review
 
