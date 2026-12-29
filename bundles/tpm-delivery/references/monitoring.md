@@ -1,6 +1,6 @@
 # Monitoring code, pull requests and defects
 
-Use for an initial baseline, a refresh, or a run invoked by an existing approved schedule. Report exactly which period and sources were checked. A single run provides a snapshot. The skill itself does not watch in the background or retain project history.
+Use for an initial baseline, a refresh, or a run invoked by an existing approved schedule. Report exactly which period and sources were checked. A single run provides a snapshot. The skill does not watch in the background. A requested Program Tech report retains its latest checkpoint for the next invocation.
 
 ## Establish comparable coverage
 

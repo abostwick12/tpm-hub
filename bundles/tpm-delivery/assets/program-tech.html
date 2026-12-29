@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Program Tech</title>
+<style>
+:root{--ink:#0b192c;--teal:#005e60;--paper:#fcfaf6;--line:#d3d5d2;--muted:#54626d;--rust:#a43e16;--mono:Consolas,monospace;--ui:"Segoe UI",Arial,sans-serif;--serif:Georgia,serif;color:var(--ink);background:var(--paper);font:16px/1.45 var(--ui)}
+*{box-sizing:border-box}body{margin:0}main,header>div{width:min(1510px,94%);margin:auto}header{border-bottom:1px solid var(--line)}header>div,.bar,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header>div{padding:15px 0}.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px}.brand svg{width:28px;height:28px}.spacer{flex:1}
+button,input,select{font:inherit;color:inherit;background:transparent;cursor:pointer;border:0;padding:0}input,select,.outline{border:1px solid #bec7c7;background:#fffefa;padding:7px 12px;border-radius:7px;max-width:100%}input{cursor:text;width:min(300px,100%)}button:hover,a:hover{color:var(--teal);text-decoration:underline}button:focus-visible,a:focus-visible{outline:3px solid #267579;outline-offset:2px}
+a,.link{color:var(--teal);font-weight:600;text-align:left;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.035em}h1{font-size:clamp(34px,4vw,52px);line-height:1.1}h2{font-size:29px;line-height:1.15}h3{font-size:17px}small,.muted,time{color:var(--muted);font-size:14px}.eyebrow{color:var(--teal);text-transform:uppercase;letter-spacing:.095em;font-weight:700;font-size:12px}.crumb{margin:22px 0 11px}.summary{margin:12px 0 4px;max-width:95ch}nav{border-bottom:1px solid var(--line);gap:28px;margin:10px 0 20px}nav button{font-weight:600;padding:13px 0;border-bottom:3px solid transparent}nav [aria-current]{color:var(--teal);border-color:currentColor}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(320px,1fr);gap:24px;margin-bottom:28px}.left,aside{min-width:0}.bar{margin-bottom:12px;gap:9px}.bar button,.bar select{font-size:14px}.bar button[aria-pressed=true]{color:var(--teal);background:#e2f0ed;border-color:#7aa7a3}.diagram{overflow:auto;border:1px solid var(--line);background:radial-gradient(#d7e0df .85px,transparent .85px) 0 0/16px 16px,#fffefa;border-radius:12px;min-height:390px;max-height:69vh}.legend{font-size:14px;color:var(--muted);padding:10px 0}
+aside{border-left:1px solid var(--line);padding:2px 0 24px 23px;overflow-wrap:anywhere}aside>*+*,.sheet>*+*{margin-top:12px}aside h3,.sheet h3{border-top:1px solid var(--line);padding-top:14px;margin-top:17px}aside .link,.sheet .link{display:block}.signal{color:var(--rust);background:#fff1e5;padding:9px 12px;border-radius:7px}.primary{background:var(--teal);border-radius:7px;color:white;padding:9px 15px;display:block;font-weight:600}.primary:hover{color:white}.evidence{font:13px/1.45 var(--mono);display:block;overflow-wrap:anywhere}.ticket{color:var(--teal);font-weight:600}.box{border:1px solid var(--line);border-radius:10px;background:#fffefa;overflow:hidden}.work{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:12px;text-align:left;align-items:center;width:100%;padding:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.work:last-child{border:0}.work small{display:block}.work[aria-pressed=true]{background:#e3f1ed;box-shadow:inset 4px 0 var(--teal)}.empty{display:block;padding:28px;color:var(--muted)}dialog{width:min(610px,95%);max-height:85vh;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#0b192c55}.sheet{margin-top:14px}.sheet button{width:100%;padding:10px 0;border-top:1px solid var(--line)}.sheet small{display:block}.sheet .outline{padding:6px 10px}.sheet p{font-size:15px}.note{margin:10px 0}.note button{color:var(--rust)}
+@media(max-width:900px){.layout{display:block}aside{border:0;border-top:1px solid var(--line);padding:20px 0;margin-top:14px}.diagram{max-height:55vh}.bar .spacer{display:none}}
+@media(max-width:600px){body{font-size:15px}header>div{gap:8px}header input{width:100%;order:5}nav{gap:14px;font-size:14px;justify-content:space-between}nav button{padding:9px 0}.work{grid-template-columns:1.6fr 1fr}.work>:last-child{grid-column:1/-1}.brand{font-size:17px}.bar{gap:6px}.outline,select{padding:6px 8px}}
+</style></head>
+<body><header><div><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#005e60" stroke-width="2.6" stroke-linejoin="round"><path d="m2 10 14-7 14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>TPM Hub</span><span class="spacer"></span><input type="search" id="search" aria-label="Search program" placeholder="Find a service, owner, PR or bug"><button id="coverage" class="outline">Sources</button></div></header>
+<main><div class="crumb row"><span class="muted">Programs &nbsp; /</span><strong id="name"></strong><span class="spacer"></span><time></time></div>
+<h1>Technical design</h1><p class="summary"></p><div class="note"></div><nav aria-label="Design views"></nav>
+<div class="layout"><div class="left"></div><aside aria-live="polite"></aside></div>
+<dialog><div class="row"><h2></h2><span class="spacer"></span><button class="outline" id="close">Close</button></div><div class="sheet"></div></dialog></main>
+<!-- EVIDENCE -->
+<script>
+/* DIAGRAMS */
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), data=JSON.parse($('#program-evidence').textContent)
+const {services,edges,traces,work,sources}=data
+const by=(list,id)=>list.find(r=>r.id===id)
+const left=$('.left'),panel=$('aside'),dialog=$('dialog'),sheet=$('.sheet')
+const tabs=['Architecture','Request trace','Delivery matrix']
+let tab=0, service=services[0], trace=traces[0], step=0, item=work[0], owners=true, zoom=1, proposed=true, filter='', category='', blocked=false
+function add(host,tag,text,cls){
+ const el=document.createElement(tag)
+ if(text!==undefined)el.textContent=text
+ if(cls)el.className=cls
+ host.append(el)
+ return el
+}
+function button(host,label,action,cls='link'){
+ const b=add(host,'button',label,cls)
+ b.onclick=action
+ return b
+}
+function picker(host,title,options,current,change){
+ const el=add(host,'select')
+ el.setAttribute('aria-label',title)
+ for(const [value,label] of options){const o=add(el,'option',label);o.value=value}
+ el.value=current
+ el.onchange=()=>change(el.value)
+}
+function evidence(host,r){
+ if(r.stale)add(host,'p','Not rechecked · last seen '+r.seen,'signal')
+ const el=add(host,r.url?'a':'span',r.ref,'evidence')
+ if(r.url){el.href=r.url;el.target='_blank';el.rel='noopener noreferrer'}
+}
+const state=r=>(r.proposed?' · proposed':'')+(r.stale?' · not rechecked':'')
+function show(tabId){
+ tab=tabId
+ if(dialog.open)dialog.close()
+ render()
+}
+function goService(s){service=s;if(s.proposed)proposed=true;show(0)}
+function goWork(w){item=w;filter='';category='';blocked=false;show(2)}
+function goTrace(t,i){trace=t;step=i;show(1)}
+function workFor(ids){
+ const matches=work.filter(w=>w.services?.some(id=>ids.includes(id)))
+ add(panel,'h3','Implementation & fixes')
+ if(!matches.length)add(panel,'small','No linked work in this review.')
+ for(const w of matches)add(button(panel,w.id+' · '+w.title+' →',()=>goWork(w)),'small',' · '+w.status+state(w))
+}
+function architecture(){
+ const bar=add(left,'div',null,'bar')
+ if([...services,...edges].some(r=>r.proposed))picker(bar,'Design',[['all','Include proposed'],['current','Current design']],proposed?'all':'current',v=>{proposed=v==='all';render()})
+ else add(bar,'strong','System map')
+ button(bar,'Team ownership',()=>{owners=!owners;render()},'outline').setAttribute('aria-pressed',owners)
+ add(bar,'span','','spacer')
+ for(const [label,change] of [['−',-.2],[Math.round(zoom*100)+'%',0],['+',.2]]){
+  button(bar,label,()=>{zoom=change?Math.min(2,Math.max(.6,zoom+change)):1;render()},'outline').ariaLabel=change?change>0?'Zoom in':'Zoom out':'Reset zoom'
+ }
+ const nodes=services.filter(s=>proposed||!s.proposed)
+ if(!nodes.includes(service))service=nodes[0]
+ if(!nodes.length){add(left,'p','No mapped services for this view. Check Sources for coverage.','empty');return}
+ const links=edges.filter(e=>(proposed||!e.proposed)&&by(nodes,e.from)&&by(nodes,e.to))
+ const host=add(left,'div',null,'diagram')
+ drawArchitecture(host,nodes,links,service.id,s=>goService(by(services,s)),owners,zoom)
+ add(left,'p','Select a component for its owner, data contracts and linked work. Arrows show data direction.','legend')
+ add(panel,'div','Component'+state(service),'eyebrow')
+ add(panel,'h2',service.name)
+ add(panel,'strong',service.team+' · '+service.person)
+ const contributors=[...new Set(work.filter(w=>w.services?.includes(service.id)&&!w.stale&&w.kind==='PR').map(w=>w.owner))]
+ if(contributors.length)add(panel,'p','Linked PRs · '+contributors.join(', '),'muted')
+ add(panel,'p',service.summary)
+ evidence(panel,service)
+ if(service.risk)add(panel,'p',service.risk,'signal')
+ workFor([service.id])
+ const related=links.filter(e=>[e.from,e.to].includes(service.id))
+ if(related.length)add(panel,'h3','Data flow & dependencies')
+ for(const e of related){
+  const out=e.from===service.id, other=by(nodes,out?e.to:e.from)
+  button(panel,(out?'To ':'From ')+other.name+' · '+e.label+state(e),()=>goService(other))
+  add(panel,'p',e.detail,'muted')
+  evidence(panel,e)
+ }
+ for(const t of traces){
+  const i=t.steps.findIndex(id=>related.some(e=>e.id===id))
+  if(i!==-1)button(panel,'Trace '+t.name+' →',()=>goTrace(t,i),'primary')
+ }
+}
+function sequence(){
+ if(!trace){add(left,'p','No evidenced request path yet. See Sources.','empty');return}
+ const bar=add(left,'div',null,'bar')
+ picker(bar,'Request path',traces.map(t=>[t.id,t.name+state(t)]),trace.id,id=>goTrace(by(traces,id),0))
+ const list=trace.steps.map(id=>by(edges,id)), e=list[step]
+ const participants=services.filter(s=>list.some(l=>[l.from,l.to].includes(s.id)))
+ drawTrace(add(left,'div',null,'diagram'),participants,list,step,i=>goTrace(trace,i))
+ add(left,'p','Select a message to inspect the handoff. This is a reviewed path, not live telemetry.','legend')
+ evidence(left,trace)
+ add(panel,'div','Step '+(step+1)+' of '+list.length+state(e),'eyebrow')
+ add(panel,'h2',e.label)
+ add(panel,'p',e.detail)
+ evidence(panel,e)
+ for(const id of [e.from,e.to]){
+  const s=by(services,id)
+  button(panel,s.name+' · '+s.team+' →',()=>goService(s))
+ }
+ workFor([e.from,e.to])
+}
+function matrix(){
+ const bar=add(left,'div',null,'bar')
+ picker(bar,'Work type',[['','All work'],...Array.from(new Set(work.map(w=>w.kind)),k=>[k,k])],category,v=>{category=v;render()})
+ picker(bar,'Component',[['','All components'],...services.map(s=>[s.id,s.name])],filter,v=>{filter=v;render()})
+ button(bar,'Blockers',()=>{blocked=!blocked;render()},'outline').setAttribute('aria-pressed',blocked)
+ const rows=work.filter(w=>(!category||category===w.kind)&&(!blocked||w.blocked)&&(!filter||w.services?.includes(filter)))
+ add(bar,'small',rows.length+' of '+work.length)
+ if(!rows.length){add(left,'p','No matching work in this review.','empty');return}
+ if(!rows.includes(item))item=rows[0]
+ const list=add(left,'div',null,'box')
+ for(const w of rows){
+  const b=button(list,'',()=>{item=w;render()},'work')
+  b.setAttribute('aria-pressed',item===w)
+  const title=add(b,'span',w.title)
+  add(title,'small',w.id.startsWith(w.kind)?w.id:w.id+' · '+w.kind)
+  add(b,'span',w.owner)
+  add(b,'span',w.status+state(w),w.blocked?'signal':'ticket')
+ }
+ add(panel,'div',item.id+state(item),'eyebrow')
+ add(panel,'h2',item.title)
+ add(panel,'strong',item.owner+' · '+item.status)
+ add(panel,'p',item.detail)
+ evidence(panel,item)
+ if(item.revision)add(panel,'span',item.revision,'evidence')
+ if(item.risk)add(panel,'p',item.risk,'signal')
+ if(item.depends?.length)add(panel,'h3','Depends on')
+ for(const id of item.depends||[])button(panel,id+' · '+by(work,id).title+' →',()=>goWork(by(work,id)))
+ add(panel,'h3','Next check')
+ add(panel,'p',item.next)
+ for(const c of item.checks||[])add(panel,'p',c,'muted')
+ if(!item.services?.length)add(panel,'small','Component mapping unconfirmed.')
+ for(const id of item.services||[])button(panel,'View '+by(services,id).name+' →',()=>goService(by(services,id)))
+}
+const navigation=tabs.map((label,i)=>button($('nav'),label,()=>show(i),''))
+function render(){
+ navigation.forEach((b,i)=>{
+  if(tab===i)b.setAttribute('aria-current','page')
+  else b.removeAttribute('aria-current')
+ })
+ // A view keeps its toolbar and selectable items in the same order on activation.
+ const controls='button,select'
+ const focusIndex=[...left.querySelectorAll(controls)].indexOf(document.activeElement)
+ left.replaceChildren();panel.replaceChildren()
+ ;[architecture,sequence,matrix][tab]()
+ if(focusIndex>=0)left.querySelectorAll(controls)[focusIndex]?.focus({preventScroll:true})
+ const host=$('.diagram'), selected=host?.querySelector('button[aria-pressed=true]')
+ if(selected){
+  const box=host.getBoundingClientRect(), rect=selected.getBoundingClientRect()
+  if(rect.right>box.right||rect.left<box.left)host.scrollLeft+=rect.left-box.left+(rect.width-box.width)/2
+  if(rect.bottom>box.bottom||rect.top<box.top)host.scrollTop+=rect.top-box.top+(rect.height-box.height)/2
+ }
+}
+function modal(title){
+ sheet.replaceChildren()
+ $('dialog h2').textContent=title
+ if(!dialog.open)dialog.showModal()
+}
+function coverage(){
+ modal('Source coverage')
+ add(sheet,'p',[data.audience,data.environment,data.release].join(' · '))
+ add(sheet,'p','Review cutoff · '+data.cutoff)
+ for(const s of sources){
+  add(sheet,'h3',s.scope)
+  add(sheet,'strong',s.status.toUpperCase(),s.status==='complete'?'ticket':'signal')
+  add(sheet,'p',s.note)
+  add(sheet,'small','Last complete check · '+(s.through||'Unknown'))
+  if(s.lastRevision)add(sheet,'span',s.lastRevision,'evidence')
+ }
+}
+function search(query){
+ modal('Search program')
+ const field=add(sheet,'input')
+ field.type='search';field.value=query;field.placeholder='Service, PR, bug, owner or contract';field.ariaLabel='Find evidence'
+ const results=add(sheet,'div')
+ function matches(){
+  results.replaceChildren()
+  const term=field.value.toLowerCase().trim()
+  for(const r of [...services,...work,...edges,...traces]){
+   if(!Object.values(r).join(' ').toLowerCase().includes(term))continue
+   const b=button(results,(r.name||r.title||r.label)+state(r),()=>{
+    if(services.includes(r))goService(r)
+    else if(work.includes(r))goWork(r)
+    else if(traces.includes(r))goTrace(r,0)
+    else goService(by(services,r.from))
+   })
+   add(b,'small',r.id+' · '+r.ref)
+  }
+  if(!results.children.length)add(results,'p','No match in this review.')
+ }
+ field.oninput=matches
+ field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click()}}
+ field.focus();matches()
+}
+document.title=data.name+' · Technical design'
+$('#name').textContent=data.name
+$('time').textContent='Reviewed '+new Date(data.cutoff).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})
+$('.summary').textContent=data.summary
+$('#coverage').onclick=coverage
+$('#close').onclick=()=>dialog.close()
+$('#search').onclick=()=>search('')
+$('#search').oninput=e=>{search(e.target.value);e.target.value=''}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search('')}})
+const gaps=sources.filter(s=>s.status!=='complete')
+if(gaps.length)button($('.note'),'Incomplete coverage · '+gaps.map(s=>s.scope).join(', ')+' →',coverage)
+render()
+</script></body></html>
