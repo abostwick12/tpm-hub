@@ -41,9 +41,10 @@ def indexed(rows):
 
 
 def instant(value):
-    t = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    require(t.tzinfo is not None, "Cutoff requires a time zone")
-    return t
+    require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}"
+                         r"(?::[0-9]{2}(?:\.[0-9]+)?)?(?:Z|[+-][0-9]{2}:[0-5][0-9])", value),
+            "Use an ISO cutoff with a Z or ±HH:MM offset")
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
 def read_page(path):

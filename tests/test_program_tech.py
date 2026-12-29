@@ -51,6 +51,16 @@ class ProgramTech(unittest.TestCase):
         self.assertFalse(page["work"][1]["stale"])
         self.assertEqual(page["work"][1]["status"], "Closed")
 
+    def test_browser_compatible_cutoff(self):
+        self.data["cutoff"] = "2026-05-01T14:00:00-05:30"
+        self.build()
+        before = self.page.read_bytes()
+        self.data["cutoff"] = "2026-05-02T14:00:00+00:00:30"
+        with self.assertRaises(subprocess.CalledProcessError) as failure:
+            self.build()
+        self.assertIn("ISO cutoff", failure.exception.stderr)
+        self.assertEqual(before, self.page.read_bytes())
+
     def test_invalid_refresh_preserves_page(self):
         self.build()
         original = self.page.read_bytes()
