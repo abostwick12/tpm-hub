@@ -33,9 +33,13 @@
     if (line) lines.push(line);
     return lines.length ? lines : [''];
   }
-  function label(layer, value, x, y, width, color) {
+  function label(layer, value, x, y, width, color, inLane = false) {
     const lines = wrap(value, Math.max(12, Math.floor(width / 6.8)));
-    const group = svg('g', { 'pointer-events': 'none' });
+    if (inLane && lines.length > 2) {
+      lines.length = 2;
+      lines[1] = lines[1].slice(0, -1) + '…';
+    }
+    const group = svg('g', { 'pointer-events': inLane ? 'auto' : 'none' });
     const height = lines.length * 16 + 8;
     group.appendChild(svg('rect', { x: x - width / 2, y: y - height / 2, width, height, rx: 4, fill: palette.paper, opacity: '.97' }));
     const words = svg('text', { x, y: y - (lines.length - 1) * 8 + 4, fill: color || palette.ink, 'font-family': font, 'font-size': 12, 'font-weight': 650, 'text-anchor': 'middle' });
@@ -170,15 +174,17 @@
         path = 'M' + x + ',' + start + ' V' + endY;
         lx = center + (down ? -66 : 66); ly = (start + endY) / 2; lw = 92;
       } else if (a.rank === b.rank) {
-        const lane = 42 + (sideLane++ % 4) * 24;
+        const lane = 24 + (sideLane++ % 4) * 6;
         const x = a.x + cardWidth + lane;
+        lw = gapX - lane - 12;
+        lx = x + 6 + lw / 2;
         if (edge.from === edge.to) {
           path = 'M' + (a.x + cardWidth) + ',' + (ay - 17) + ' H' + x + ' V' + (ay + 23) + ' H' + (a.x + cardWidth);
-          lx = x + 63; ly = ay + 3; lw = 118;
+          ly = ay + 3;
           endX = a.x + cardWidth; endY = ay + 23; direction = Math.PI;
         } else {
           path = 'M' + (a.x + cardWidth) + ',' + ay + ' H' + x + ' V' + by + ' H' + (b.x + cardWidth);
-          lx = x + 64; ly = (ay + by) / 2; lw = 122;
+          ly = (ay + by) / 2;
           endX = b.x + cardWidth; endY = by; direction = Math.PI;
         }
       } else if (b.rank - a.rank > 1) {
@@ -193,7 +199,7 @@
       }
       arrow(drawing, path, color, edge.proposed);
       head(drawing, endX, endY, direction, color);
-      label(drawing, edge.label || 'Data flow', lx, ly, lw, color);
+      label(drawing, edge.label || 'Data flow', lx, ly, lw, color, a.rank === b.rank);
     });
     nodes.forEach(service => {
       const point = positions.get(service.id);
