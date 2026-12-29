@@ -77,7 +77,7 @@
     const name = html('strong', { display: 'block', fontSize: '15px', fontWeight: '750', lineHeight: '1.25', overflowWrap: 'anywhere' }, service.name || service.id);
     card.appendChild(name);
     if (owners) card.appendChild(html('small', { display: 'block', fontSize: '12px', lineHeight: '1.3', color: palette.muted, marginTop: '4px', overflowWrap: 'anywhere' }, [service.team, service.person].filter(Boolean).join(' · ') || 'Owner not supplied'));
-    if (service.proposed || service.stale) card.appendChild(html('small', { display: 'block', fontSize: '10px', fontWeight: '750', color: palette.rust, marginTop: '4px' }, service.stale ? 'NOT RECHECKED' : 'PROPOSED'));
+    if (service.proposed || service.stale) card.appendChild(html('small', { display: 'block', fontSize: '10px', fontWeight: '750', color: palette.rust, marginTop: '4px' }, [service.proposed && 'PROPOSED', service.stale && 'NOT RECHECKED'].filter(Boolean).join(' · ')));
     return card;
   }
 

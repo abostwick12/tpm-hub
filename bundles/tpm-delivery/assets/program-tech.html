@@ -55,7 +55,7 @@ function evidence(host,r){
  const el=add(host,r.url?'a':'span',r.ref,'evidence')
  if(r.url){el.href=r.url;el.target='_blank';el.rel='noopener noreferrer'}
 }
-const state=r=>r.stale?' · not rechecked':r.proposed?' · proposed':''
+const state=r=>(r.proposed?' · proposed':'')+(r.stale?' · not rechecked':'')
 function show(tabId){
  tab=tabId
  if(dialog.open)dialog.close()
