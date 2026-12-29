@@ -160,15 +160,18 @@ function matrix(){
  if(!item.services?.length)add(panel,'small','Component mapping unconfirmed.')
  for(const id of item.services||[])button(panel,'View '+by(services,id).name+' →',()=>goService(by(services,id)))
 }
+const navigation=tabs.map((label,i)=>button($('nav'),label,()=>show(i),''))
 function render(){
- const nav=$('nav')
- nav.replaceChildren()
- tabs.forEach((label,i)=>{
-  const b=button(nav,label,()=>show(i),'')
+ navigation.forEach((b,i)=>{
   if(tab===i)b.setAttribute('aria-current','page')
+  else b.removeAttribute('aria-current')
  })
+ // A view keeps its toolbar and selectable items in the same order on activation.
+ const controls='button,select'
+ const focusIndex=[...left.querySelectorAll(controls)].indexOf(document.activeElement)
  left.replaceChildren();panel.replaceChildren()
  ;[architecture,sequence,matrix][tab]()
+ if(focusIndex>=0)left.querySelectorAll(controls)[focusIndex]?.focus({preventScroll:true})
  const host=$('.diagram'), selected=host?.querySelector('button[aria-pressed=true]')
  if(selected){
   const box=host.getBoundingClientRect(), rect=selected.getBoundingClientRect()
