@@ -5,9 +5,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SKILL = Path(__file__).resolve().parents[1] / "bundles" / "tpm-delivery"
 SCRIPT = SKILL / "scripts" / "program_tech.py"
+sys.path.insert(0, str(SCRIPT.parent))
+import program_tech
+sys.path.pop(0)
 
 
 class ProgramTech(unittest.TestCase):
@@ -50,6 +54,19 @@ class ProgramTech(unittest.TestCase):
         self.assertEqual(page["sources"][2]["through"], self.data["cutoff"])
         self.assertFalse(page["work"][1]["stale"])
         self.assertEqual(page["work"][1]["status"], "Closed")
+
+    def test_failed_write_removes_partial_report(self):
+        self.build()
+        before = self.page.read_bytes()
+        self.data["cutoff"] = "2026-05-02T14:00:00Z"
+        out = tempfile.NamedTemporaryFile("w", dir=self.root, delete=False)
+        out.write("partial report")
+        with patch.object(program_tech, "NamedTemporaryFile", return_value=out), \
+                patch.object(out, "write", side_effect=OSError("disk full")):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                program_tech.build(self.data, self.root)
+        self.assertFalse(Path(out.name).exists())
+        self.assertEqual(before, self.page.read_bytes())
 
     def test_browser_compatible_cutoff(self):
         self.data["cutoff"] = "2026-05-01T14:00:00-05:30"

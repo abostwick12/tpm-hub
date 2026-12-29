@@ -141,10 +141,11 @@ def build(data, root):
     template = (ASSETS / "program-tech.html").read_text(encoding="utf-8")
     diagrams = (ASSETS / "diagrams.js").read_text(encoding="utf-8")
     html = template.replace("/* DIAGRAMS */", diagrams).replace("<!-- EVIDENCE -->", DATA + payload + "</script>")
-    with NamedTemporaryFile("w", encoding="utf-8", dir=root, delete=False) as out:
-        temp = Path(out.name)
-        out.write(html)
+    out = NamedTemporaryFile("w", encoding="utf-8", dir=root, delete=False)
+    temp = Path(out.name)
     try:
+        with out:
+            out.write(html)
         require(read_page(temp) == snapshot, "Snapshot round-trip failed")
         os.replace(temp, path)
     finally:
