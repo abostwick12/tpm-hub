@@ -1,5 +1,9 @@
 """Exercise the public skill example without reading any real program data."""
+import copy
+import errno
 import json
+import multiprocessing
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,6 +16,36 @@ SCRIPT = SKILL / "scripts" / "program_tech.py"
 sys.path.insert(0, str(SCRIPT.parent))
 import program_tech
 sys.path.pop(0)
+
+
+def run_older_refresh(data, root, result):
+    # Probe the real OS lock in the writer process before making its blocking call.
+    if os.name == "nt":
+        import msvcrt as locks
+        name, probe = "locking", locks.LK_NBLCK
+    else:
+        import fcntl as locks
+        name, probe = "flock", locks.LOCK_EX | locks.LOCK_NB
+    acquire = getattr(locks, name)
+
+    def observe(handle, mode, *args):
+        try:
+            acquire(handle, probe, *args)
+        except OSError as error:
+            if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                raise
+            result.send("contended")
+        else:
+            raise AssertionError("The newer writer did not hold the lock")
+        return acquire(handle, mode, *args)
+
+    with result, patch.object(locks, name, observe):
+        try:
+            program_tech.build(data, root)
+        except ValueError as error:
+            result.send(str(error))
+        else:
+            result.send("Older refresh unexpectedly succeeded")
 
 
 class ProgramTech(unittest.TestCase):
@@ -57,26 +91,35 @@ class ProgramTech(unittest.TestCase):
 
     def test_older_process_cannot_overwrite_new_checkpoint(self):
         self.build()
-        older = self.root / "older.json"
-        older.write_text(json.dumps(dict(self.data, cutoff="2026-05-02T14:00:00Z")), encoding="utf8")
+        older = copy.deepcopy(self.data)
+        older["cutoff"] = "2026-05-02T14:00:00Z"
         self.data["cutoff"] = "2026-05-03T14:00:00Z"
         self.data["work"][0]["status"] = "Merged"
-        replace = program_tech.os.replace
-        writers = []
+        replace = os.replace
+        ctx = multiprocessing.get_context("spawn")
+        receiver, sender = ctx.Pipe(duplex=False)
+        writer = ctx.Process(target=run_older_refresh, args=(older, self.root, sender))
 
         def overlap(temp, path):
-            # Start the older process while the newer one still holds the page lock.
-            writer = subprocess.Popen([sys.executable, str(SCRIPT), "build", str(older),
-                                       "--out", str(self.root)], stderr=subprocess.PIPE, text=True)
-            writers.append(writer)
-            with self.assertRaises(subprocess.TimeoutExpired):
-                writer.wait(timeout=0.5)
+            writer.start()
+            sender.close()
+            self.assertTrue(receiver.poll(15), "Older writer never reached the lock")
+            self.assertEqual(receiver.recv(), "contended")
             replace(temp, path)
 
-        with patch.object(program_tech.os, "replace", side_effect=overlap):
-            program_tech.build(self.data, self.root)
-        _, error = writers[0].communicate(timeout=15)
-        self.assertIn("Refresh needs a later cutoff", error)
+        with receiver, sender:
+            try:
+                with patch.object(program_tech.os, "replace", side_effect=overlap):
+                    program_tech.build(self.data, self.root)
+                self.assertTrue(receiver.poll(15), "Older writer did not recheck the checkpoint")
+                self.assertEqual(receiver.recv(), "Refresh needs a later cutoff")
+            finally:
+                if writer.pid is not None:
+                    writer.join(15)
+                    if writer.is_alive():
+                        writer.terminate()
+                        writer.join(5)
+        self.assertEqual(writer.exitcode, 0)
         page = program_tech.read_page(self.page)
         self.assertEqual(page["cutoff"], self.data["cutoff"])
         self.assertEqual(page["work"][0]["status"], "Merged")
